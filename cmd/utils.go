@@ -3,6 +3,7 @@ package cmd
 import (
 	"errors"
 	"fmt"
+	"os"
 	"regexp"
 	"sort"
 	"strconv"
@@ -158,7 +159,7 @@ func getTags(repo *goget.Repository) ([]*semver.Version, error) {
 		shortTag := ref.Name().Short()
 		t, err := semver.NewVersion(shortTag)
 		if err != nil {
-			fmt.Printf("Could not parse tag %s as semver: %s\n", shortTag, err)
+			fmt.Fprintf(os.Stderr, "Could not parse tag %s as semver: %s\n", shortTag, err)
 			return nil
 		}
 		semverTags = append(semverTags, t)
